@@ -1,0 +1,19 @@
+# Set the default behavior to auto-detect text files and normalize line endings to LF on commit.
+* text=auto
+
+# Explicitly declare text files you want to always be normalized and force LF on checkouts.
+*.html text
+*.css text
+*.js text
+*.json text
+*.xml text
+*.java text
+*.py text
+*.md text
+*.sh text
+*.gitignore text
+*.gitattributes text
+
+# Declare files to always have CRLF line endings on checkout (useful for Windows batch files)
+*.bat text eol=crlf
+*.cmd text eol=crlf

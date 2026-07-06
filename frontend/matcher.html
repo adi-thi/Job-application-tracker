@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Matcher | Smart Job Tracker</title>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Markdown generated HTML styles inside the result div */
+        #matchResult h2 { color: var(--primary-color); font-weight: 700; margin-top: 1.5rem; font-size: 1.4rem; }
+        #matchResult h3 { font-weight: 600; margin-top: 1.25rem; font-size: 1.2rem; }
+        #matchResult ul { margin-bottom: 1.5rem; }
+        #matchResult li { margin-bottom: 0.5rem; }
+        #matchResult strong { font-weight: 700; }
+        [data-bs-theme="dark"] #matchResult h2 { color: #818cf8; }
+    </style>
+</head>
+<body class="bg-body-tertiary">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4 shadow-sm" style="background-color: var(--primary-color) !important;">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand fw-bold" href="dashboard.html">🚀 Job Tracker</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link fw-medium" href="dashboard.html">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link fw-medium" href="kanban.html">Kanban Board</a></li>
+                    <li class="nav-item"><a class="nav-link active fw-medium" href="matcher.html">AI Resume Matcher</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <div class="form-check form-switch text-light m-0">
+                        <input class="form-check-input" type="checkbox" id="darkModeToggle">
+                        <label class="form-check-label ms-1" for="darkModeToggle">🌙</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container pb-5">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold text-primary">AI Resume Matcher ✨</h2>
+            <p class="text-muted">Compare your resume against any Job Description and get AI-powered insights from Gemini.</p>
+        </div>
+
+        <div class="row g-4 mb-4">
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm h-100 rounded-4 card-hover-effect">
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold mb-3 d-flex align-items-center gap-2">📄 Your Resume</h5>
+                        <textarea class="form-control bg-body border-light-subtle" id="resumeText" rows="14" placeholder="Paste your full resume text here..."></textarea>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm h-100 rounded-4 card-hover-effect">
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold mb-3 d-flex align-items-center gap-2">🏢 Job Description</h5>
+                        <textarea class="form-control bg-body border-light-subtle" id="jobDescText" rows="14" placeholder="Paste the exact job posting descriptions here..."></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mb-5">
+            <button class="btn btn-primary btn-lg rounded-pill px-5 py-3 fw-bold btn-animated shadow hover-elevate" id="matchBtn">
+                ⚡ Generate Match Report
+            </button>
+        </div>
+
+        <!-- Result Container -->
+        <div class="card shadow rounded-4 d-none" id="resultCard" style="border: 2px solid var(--primary-color);">
+            <div class="card-body p-4 p-md-5">
+                <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
+                    <h4 class="fw-bold mb-0 text-primary d-flex align-items-center gap-2">
+                        🤖 Analysis Complete
+                    </h4>
+                    <span class="badge bg-success bg-opacity-10 text-success rounded-pill px-3 py-2 fw-bold border border-success">Gemini 2.5 Flash</span>
+                </div>
+                
+                <div id="matchResult" class="lh-lg" style="white-space: pre-wrap; font-size: 1.05rem; overflow-x: hidden;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- marked.js for parsing markdown -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/matcher.js"></script>
+</body>
+</html>
